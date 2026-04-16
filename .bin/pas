@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+exec env PATH="$(pwd)/.bin:$PATH" \
+  php artisan serve "$@"
