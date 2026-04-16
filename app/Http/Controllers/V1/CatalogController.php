@@ -53,6 +53,19 @@ class CatalogController extends Controller
             $query->where('marca_id', $request->brand_id);
         }
 
+        // Price Range Filter
+        if ($request->filled('min_price') || $request->filled('max_price')) {
+            $query->whereHas('prices', function ($q) use ($request) {
+                $q->where('esprincipal', 1);
+                if ($request->filled('min_price')) {
+                    $q->where('precioventa', '>=', $request->min_price);
+                }
+                if ($request->filled('max_price')) {
+                    $q->where('precioventa', '<=', $request->max_price);
+                }
+            });
+        }
+
         // Sorting Logic (Optimized popularity fetch with cache)
         $popularIds = Cache::remember('v1_catalog_popular_ids', 3600, function () {
             return DB::table('facturacion_detalle')
