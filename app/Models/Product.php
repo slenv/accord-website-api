@@ -35,9 +35,8 @@ class Product extends Model
         return $this->hasMany(UnitMeasureProduct::class, 'producto_id')
             ->join('unidad_medida as um', function ($join) {
                 $join->on('um.unidad_medida_id', '=', 'unidadmedida_producto.unidad_medida_id')
-                    ->where('um.sucursal_id', '=', 12);
+                    ->where('unidadmedida_producto.sucursal_id', '=', 12);
             })
-            ->join('unidad_medida as um', 'um.unidad_medida_id', '=', 'unidadmedida_producto.unidad_medida_id')
             ->select(
                 'unidadmedida_producto.*',
                 DB::raw("case when um.abreviatura = 'NIU' then 'UNIDAD' else um.unidad_medida end as unit_name"),
