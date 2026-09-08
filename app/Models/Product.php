@@ -9,7 +9,7 @@ class Product extends Model
 {
     protected $table = 'producto';
     protected $primaryKey = 'producto_id';
-    
+
     protected $hidden = [
         'created_at',
         'updated_at'
@@ -33,6 +33,10 @@ class Product extends Model
     public function prices()
     {
         return $this->hasMany(UnitMeasureProduct::class, 'producto_id')
+            ->join('unidad_medida as um', function ($join) {
+                $join->on('um.unidad_medida_id', '=', 'unidadmedida_producto.unidad_medida_id')
+                    ->where('um.sucursal_id', '=', 12);
+            })
             ->join('unidad_medida as um', 'um.unidad_medida_id', '=', 'unidadmedida_producto.unidad_medida_id')
             ->select(
                 'unidadmedida_producto.*',
@@ -53,7 +57,7 @@ class Product extends Model
     public function scopeActive($query)
     {
         return $query->where('producto.estado', 1)
-                     ->where('producto.tipo_producto', 1); // Only items, no services
+            ->where('producto.tipo_producto', 1); // Only items, no services
     }
 
     public function scopeWithStock($query)
